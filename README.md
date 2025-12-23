@@ -1,70 +1,27 @@
-# Getting Started with Create React App
+## React Custom Hooks
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React custom hooks are reusable JavaScript functions that allow you to abstract and share stateful logic across different components, without duplicating code. They are a convention that naturally follows from the design of Hooks, not a special React feature.
 
-## Available Scripts
+## Key Characteristics
 
-In the project directory, you can run:
+- ### Naming Convention:
+  A custom hook's name must always start with the prefix use (e.g., useFetch, useOnlineStatus). This convention allows React to enforce the Rules of Hooks and enables tooling to check for violations automatically.
+- ### Internal Logic:
+  They are regular JavaScript functions that internally call one or more built-in React Hooks, such as useState, useEffect, useContext, or even other custom hooks.
+- ### Isolation of State:
+  Each time you use a custom hook in a component, all state and effects inside it are fully isolated and independent from every other call to that same hook. Custom hooks share the logic, not the state itself.
+- ### Return Values:
+  Unlike components, custom hooks do not return JSX (HTML elements). Instead, they return any JavaScript value, array, or function that the consuming component needs, such as data, a loading state, or an update function.
 
-### `npm start`
+## When to Use Custom Hooks
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+You should create a custom hook when you find yourself repeating the same logic or combining multiple built-in hooks in several components:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- ### Data Fetching:
+  Encapsulating API call logic, including loading and error states (useFetch).
+- ### Form Handling:
+  Managing form input values, change handlers, and validation logic (useFormInput).
+- ### Handling Side Effects:
+  Managing event listeners, subscriptions, or interacting with browser APIs (e.g., tracking window size, online status, or mouse position).
+- ### Complex State Management:
+  For logic involving multiple related state changes, sometimes managed with useReducer.
